@@ -133,7 +133,7 @@ class _WorkoutPlayerScreenState extends State<WorkoutPlayerScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final image = WorkoutCatalog.playerImage(_step.exercise, _currentExerciseIndex);
+    final image = WorkoutCatalog.playerImage(_step.exercise);
     final top = MediaQuery.of(context).padding.top;
     final bottom = MediaQuery.of(context).padding.bottom;
     return PopScope(
@@ -164,7 +164,16 @@ class _WorkoutPlayerScreenState extends State<WorkoutPlayerScreen> {
               top: top + 120,
               child: AspectRatio(
                 aspectRatio: 402 / 370,
-                child: Image.asset(image, fit: BoxFit.cover),
+                // GIF animasi gerakan (berganti tiap gerakan). Bila belum ada
+                // gambar, tampilkan placeholder alih-alih foto gerakan lain.
+                child: image == null
+                    ? const _NoExerciseImage()
+                    : Image.asset(
+                        image,
+                        key: ValueKey(image),
+                        fit: BoxFit.cover,
+                        gaplessPlayback: true,
+                      ),
               ),
             ),
             if (_phase != _Phase.work || _paused)
@@ -382,6 +391,21 @@ class _ExitConfirm extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// Placeholder untuk gerakan yang belum punya animasi.
+class _NoExerciseImage extends StatelessWidget {
+  const _NoExerciseImage();
+
+  @override
+  Widget build(BuildContext context) {
+    return const ColoredBox(
+      color: Color(0xFFE4E4E4),
+      child: Center(
+        child: Icon(Icons.fitness_center_rounded, size: 72, color: Color(0xFF9E9E9E)),
       ),
     );
   }
