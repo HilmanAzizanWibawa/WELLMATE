@@ -286,13 +286,53 @@ class WorkoutCatalog {
   static List<WorkoutProgram> byCategory(String category) =>
       programs.where((p) => p.category == category).toList();
 
-  /// Foto gerakan untuk player. Figma hanya punya 3 foto
-  /// (Arm Circles, Sumo Squat, Inchworm), jadi gerakan lain memakai
-  /// foto tersebut secara bergiliran.
-  static String playerImage(Exercise e, int index) {
-    if (e.image != null) return e.image!;
-    const photos = [Assets.exArmCircles, Assets.exSumoSquat, Assets.exInchworm];
-    return photos[index % photos.length];
+  /// Folder animasi gerakan (GIF 2 frame dari free-exercise-db,
+  /// lisensi Unlicense / domain publik). Lihat assets/LICENSE-exercise-gifs.md.
+  static const String _gifDir = 'assets/images/exercises/';
+
+  /// Nama gerakan (huruf kecil) → file GIF. Beberapa gerakan memakai
+  /// contoh gerakan yang paling mirip karena tidak ada di dataset.
+  static const Map<String, String> _exerciseGifs = {
+    'ab rollups': 'sit_up.gif',
+    'arm circles': 'arm_circles.gif',
+    'backward arm circles': 'arm_circles.gif',
+    'bodyweight squats': 'bodyweight_squat.gif',
+    'butt kicks': 'single_leg_butt_kick.gif',
+    'chair dips': 'bench_dips.gif',
+    'diamond push ups': 'push_ups_close_triceps_position.gif',
+    'donkey kicks': 'glute_kickback.gif',
+    'easy side plank raises': 'side_bridge.gif',
+    'elevated crunches': 'crunches.gif',
+    'fast feet': 'fast_skipping.gif',
+    'glute bridges': 'butt_lift_bridge.gif',
+    'heel touches': 'alternate_heel_touchers.gif',
+    'high knees': 'fast_skipping.gif',
+    'inchworm': 'inchworm.gif',
+    'inchworm push ups': 'inchworm.gif',
+    'jump squats': 'freehand_jump_squat.gif',
+    'mason twist': 'russian_twist.gif',
+    'mountain climbers': 'mountain_climbers.gif',
+    'plank': 'plank.gif',
+    'plank shoulder taps': 'plank.gif',
+    'push ups': 'pushups.gif',
+    'reaching crunch': 'crunch_hands_overhead.gif',
+    'reverse lunges': 'bodyweight_walking_lunge.gif',
+    'side plank': 'side_bridge.gif',
+    'side to side reach': 'standing_lateral_stretch.gif',
+    'single leg plank': 'plank.gif',
+    'skater jumps': 'lateral_bound.gif',
+    'squat jacks': 'freehand_jump_squat.gif',
+    'sumo squats': 'plie_dumbbell_squat.gif',
+    'superman': 'superman.gif',
+    'teaser': 'jackknife_sit_up.gif',
+  };
+
+  /// Gambar gerakan untuk player: GIF bila ada, lalu foto dari Figma.
+  /// Null = belum ada gambar; player menampilkan placeholder.
+  static String? playerImage(Exercise e) {
+    final gif = _exerciseGifs[e.name.toLowerCase()];
+    if (gif != null) return '$_gifDir$gif';
+    return e.image;
   }
 
   /// Program di kartu "Today's Activity".

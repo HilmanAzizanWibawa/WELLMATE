@@ -69,12 +69,16 @@ class MainShellState extends State<MainShell> {
             for (var i = 0; i < pages.length; i++)
               IgnorePointer(
                 ignoring: i != _index,
-                child: TickerMode(
-                  enabled: i == _index,
-                  child: AnimatedOpacity(
-                    opacity: i == _index ? 1.0 : 0.0,
-                    duration: const Duration(milliseconds: 200),
-                    curve: Curves.easeOutCubic,
+                // AnimatedOpacity harus berada DI LUAR TickerMode. Sebelumnya
+                // TickerMode membungkus AnimatedOpacity, sehingga animasi fade-out
+                // tab lama ikut dimatikan dan halaman lama tetap tampil di atas
+                // tab baru setelah navbar ditekan.
+                child: AnimatedOpacity(
+                  opacity: i == _index ? 1.0 : 0.0,
+                  duration: const Duration(milliseconds: 200),
+                  curve: Curves.easeOutCubic,
+                  child: TickerMode(
+                    enabled: i == _index,
                     child: pages[i],
                   ),
                 ),
