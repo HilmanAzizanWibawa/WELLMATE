@@ -1,5 +1,20 @@
 # WellMate
 
+Proyek Kelompok 3 — Teknologi Berkembang D
+
+## Anggota Kelompok
+
+| No | Nama | NRP | GitHub |
+|----|------|-----|--------|
+| 1 | Audrey Sophia | 5026241014 | [@audreysophia](https://github.com/audreysophia) |
+| 2 | Hilman Azizan | 5026241062 | [@AthayaHafidz](https://github.com/AthayaHafidz) (bareng Athaya) |
+| 3 | Tessalonika S. | 5026241137 | [@tessasamosir](https://github.com/tessasamosir) |
+| 4 | Athaya Hafidz | 5026241173 | [@AthayaHafidz](https://github.com/AthayaHafidz) |
+| 5 | Christabel A. | 5026241016 | [@fiorenaisha](https://github.com/fiorenaisha) (bareng Fiorena) |
+| 6 | Fiorena Aisha | 5026241089 | [@fiorenaisha](https://github.com/fiorenaisha) |
+
+# WellMate
+
 Aplikasi mobile gaya hidup sehat untuk mahasiswa — **FitTrack** (latihan, challenge, progres),
 **NutriFit** (resep sesuai budget), dan **FitConnect** (FYP, komunitas, teman & chat).
 Desain mengacu ke Figma section **"HASIL AKHIR"** (layar 402×874).
